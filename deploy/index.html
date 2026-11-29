@@ -243,14 +243,19 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid va
 .dialog .hl{color:var(--wine)}
 .dlg-next{position:absolute;left:50%;bottom:10px;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:12px solid var(--brass);transform:translateX(-50%);animation:nudge .8s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(-50%) translateY(4px)}}
-.choices{position:absolute;z-index:5;right:max(20px, calc(50% - 320px));bottom:calc(178px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+/* answers sit inside the dialogue box, stacked under the question */
+.dialog p:has(+ .choices:not([hidden])){min-height:0}
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .choices button{
-  position:relative;font-family:var(--f-display);font-size:18px;color:var(--dlg-ink);
-  padding:10px 22px 10px 34px;border:0;border-radius:999px;background:var(--dlg);
-  box-shadow:0 4px 0 #A88D6C,0 10px 20px rgba(0,0,0,.4);animation:dlgIn2 .3s ease both;
+  position:relative;width:100%;text-align:left;font-family:var(--f-display);font-size:clamp(16px,4.2vw,18px);color:var(--dlg-ink);
+  padding:11px 18px 11px 36px;border:1.5px solid rgba(168,117,44,.45);border-radius:16px;background:#FFFBF3;
+  box-shadow:0 3px 0 rgba(168,141,108,.55);animation:dlgIn2 .3s ease both;
+  transition:background .15s,border-color .15s;
 }
+.choices button:hover,.choices button:focus-visible{background:#FFF0CC;border-color:var(--brass)}
+.choices button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(168,141,108,.55)}
 .choices button:nth-child(2){animation-delay:.08s}
-@keyframes dlgIn2{from{transform:translateX(16px);opacity:0}}
+@keyframes dlgIn2{from{transform:translateY(8px);opacity:0}}
 .choices button::before{content:"";position:absolute;left:14px;top:50%;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:10px solid var(--brass);transform:translateY(-50%);opacity:0;transition:opacity .15s}
 .choices button:hover::before,.choices button:focus-visible::before{opacity:1}
 .skip{position:absolute;z-index:5;right:max(16px, env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px));font-family:var(--f-display);font-size:13px;color:var(--cream-soft);background:rgba(20,12,8,.55);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
@@ -512,9 +517,9 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid va
     <div class="dialog" id="dialog" role="button" tabindex="0" aria-live="polite" hidden>
       <span class="nametag">양아띠</span>
       <p id="dlgText"></p>
+      <div class="choices" id="choices" hidden></div>
       <span class="dlg-next" id="dlgNext" hidden></span>
     </div>
-    <div class="choices" id="choices" hidden></div>
     <button class="skip" id="skipBtn" type="button">바로 만들기 ›</button>
   </div>
 </section>

@@ -122,8 +122,8 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid va
 .lamp .bulb{width:46px;height:16px;margin:-4px auto 0;border-radius:0 0 22px 22px;background:#FFF6D0;box-shadow:0 0 34px 16px rgba(255,214,140,.75)}
 @keyframes swing{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
 .mannequin{position:absolute;left:792px;top:228px;width:170px}
-.npc-shadow{position:absolute;left:325px;top:300px;width:350px;height:330px;border-radius:50%;background:rgba(10,5,2,.45);filter:blur(30px)}
-.npc-wrap{position:absolute;left:290px;top:270px;width:420px;height:420px}
+.npc-shadow{position:absolute;left:325px;top:235px;width:350px;height:330px;border-radius:50%;background:rgba(10,5,2,.45);filter:blur(30px)}
+.npc-wrap{position:absolute;left:290px;top:200px;width:420px;height:420px}
 .npc-wrap.pop{animation:npcPop .38s cubic-bezier(.2,1.6,.4,1)}
 @keyframes npcPop{0%{transform:scale(.94) translateY(10px)}100%{transform:none}}
 .npc{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;animation:breath 3.4s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
@@ -1564,7 +1564,11 @@ function prepareKakaoImage() {
     const file = new File([dataURLtoBlob(url)], 'yangatti-card.png', { type: 'image/png' });
     return K.Share.uploadImage({ file: [file] })
       .then(r => r.infos.original.url.replace(/^http:/, 'https:'));
-  }).catch(() => null);
+  }).catch(e => {
+    // Kakao returns {code, msg}; e.g. -401 = key/domain not allowed for this origin
+    console.warn('[kakao] image upload failed', location.origin, e);
+    return null;
+  });
 }
 
 const appBaseUrl = () => location.origin + location.pathname;

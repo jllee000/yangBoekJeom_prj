@@ -3,6 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>양아띠's 양복점</title>
+<meta name="description" content="2027 정미년, 양아띠가 복을 부쳐줄게. 친구·애인에게 보낼 맞춤 부적을 만들어 카톡으로 보내보세요.">
+<meta name="theme-color" content="#1B120E">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/brand/icon-192.png">
+<link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="양아띠's 양복점">
+<meta property="og:title" content="양아띠's 양복점">
+<meta property="og:description" content="2027 정미년, 양아띠가 복을 부쳐줄게. 친구·애인에게 보낼 맞춤 부적을 만들어 카톡으로 보내보세요.">
+<meta property="og:url" content="https://yangboekjeom.vercel.app/">
+<meta property="og:image" content="https://yangboekjeom.vercel.app/img/brand/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yangboekjeom.vercel.app/img/brand/og.jpg">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -130,8 +147,8 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid va
 .lamp .bulb{width:46px;height:16px;margin:-4px auto 0;border-radius:0 0 22px 22px;background:#FFF6D0;box-shadow:0 0 34px 16px rgba(255,214,140,.75)}
 @keyframes swing{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
 .mannequin{position:absolute;left:792px;top:228px;width:170px}
-.npc-shadow{position:absolute;left:325px;top:300px;width:350px;height:330px;border-radius:50%;background:rgba(10,5,2,.45);filter:blur(30px)}
-.npc-wrap{position:absolute;left:290px;top:270px;width:420px;height:420px}
+.npc-shadow{position:absolute;left:325px;top:235px;width:350px;height:330px;border-radius:50%;background:rgba(10,5,2,.45);filter:blur(30px)}
+.npc-wrap{position:absolute;left:290px;top:200px;width:420px;height:420px}
 .npc-wrap.pop{animation:npcPop .38s cubic-bezier(.2,1.6,.4,1)}
 @keyframes npcPop{0%{transform:scale(.94) translateY(10px)}100%{transform:none}}
 .npc{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;animation:breath 3.4s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
@@ -1572,7 +1589,11 @@ function prepareKakaoImage() {
     const file = new File([dataURLtoBlob(url)], 'yangatti-card.png', { type: 'image/png' });
     return K.Share.uploadImage({ file: [file] })
       .then(r => r.infos.original.url.replace(/^http:/, 'https:'));
-  }).catch(() => null);
+  }).catch(e => {
+    // Kakao returns {code, msg}; e.g. -401 = key/domain not allowed for this origin
+    console.warn('[kakao] image upload failed', location.origin, e);
+    return null;
+  });
 }
 
 const appBaseUrl = () => location.origin + location.pathname;
